@@ -1,20 +1,23 @@
-from .network import Network
-from .words import Words
+"""Provides fake TLS data such as identifiers, names, tags and runtimes."""
+
+from __future__ import annotations
+
 from .baseclass import BaseClass
+from .words import Words
 
 
 class TLS(BaseClass):
-
-    """The Container class contains general properties related to containers
+    """The Container class contains general properties related to containers.
 
     Returns:
         Container: An object containing properties related to containers
     """
+
     _words = Words().get()
 
     @property
-    def id(self):
-        """A container ID
+    def id(self) -> str:
+        """A container ID.
 
         Returns:
             str: A hex container ID
@@ -22,31 +25,31 @@ class TLS(BaseClass):
         return str(self.uuid.uuid4().hex)
 
     @property
-    def name(self):
-        """A random generated container name
+    def name(self) -> str:
+        """A random generated container name.
 
         Returns:
             str: A randomly generated container name
         """
-        return ''.join(self.random.choices(self._words, k=self.random.randint(1,3)))
+        return "".join(self.random.choices(self._words, k=self.random.randint(1, 3)))
 
     @property
-    def tags(self):
-        """Container tags
+    def tags(self) -> list[str]:
+        """Container tags.
 
         Returns:
             list: A random list of container tags
         """
         return_list = []
-        for count in range(self.random.randint(1,5)):
+        for _count in range(self.random.randint(1, 5)):
             return_list.append(self.random.choice(self._words))
         return return_list
 
     @property
-    def runtime(self):
-        """A container runtime
+    def runtime(self) -> str:
+        """A container runtime.
 
         Returns:
             str: Returns either docker or kubernetes
         """
-        return self.random.choice(['docker', 'kubernetes'])
+        return self.random.choice(["docker", "kubernetes"])  # type: ignore[no-any-return]

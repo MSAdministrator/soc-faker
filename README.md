@@ -50,25 +50,24 @@ pip install soc-faker --user
 
 ### Installing from source
 
+soc-faker uses [uv](https://docs.astral.sh/uv/) for dependency management:
+
 ```bash
-git clone https://github.com/swimlane/soc-faker.git
+git clone https://github.com/MSAdministrator/soc-faker.git
 cd soc-faker
-python setup.py install
+uv sync
 ```
+
+Run anything in the project environment with `uv run`, e.g. `uv run soc-faker`.
 
 ### Prerequisites
 
-The following libraries are required and installed by soc-faker
+- Python 3.11 or later
+- [uv](https://docs.astral.sh/uv/) for development
 
-```
-requests==2.23.0
-pendulum==2.1.2
-ipaddress==1.0.23
-bs4==0.0.1
-xmltodict==0.12.0
-netaddr==0.7.20
-fire==0.3.1
-```
+Runtime dependencies (`requests`, `pendulum`, `beautifulsoup4`, `lxml`,
+`html5lib`, `xmltodict`, `netaddr`, `fire`, `lorem-text`) are declared in
+`pyproject.toml` and locked in `uv.lock`.
 
 ## Usage
 
@@ -90,7 +89,7 @@ Additionally, please read the [documentation](docs/source/index.md) for more det
 
 ### Command-Line Usage
 
-When `soc-faker` is installed, it automatically creates a command-line utility for your use.  This utility can be accessed by simply typing `soc-faker` in your shell of choice.  
+When `soc-faker` is installed, it automatically creates a command-line utility for your use.  This utility can be accessed by simply typing `soc-faker` in your shell of choice.
 
 To see `soc-faker` help type:
 
@@ -119,30 +118,27 @@ If you run into any issues, just type what you think is correct and the built-in
 
 ### Development
 
-You can use the provided [Dockerfile](Dockerfile) to get a development and testing environment up and running for `soc-faker`.
+Common tasks are in the `Makefile`:
 
-To use the `Dockerfile` run, cd to this repositories directory and run:
-
-```
-docker build --force-rm -t socfaker .
-```
-
-Once it is built, then run the docker container:
-
-```
-docker run -p 7001:7001 -ti socfaker
+```bash
+uv sync                 # install the environment
+uv run pre-commit install
+make check              # lockfile, pre-commit (ruff + hygiene), mypy
+make test               # run the test suite
+make coverage           # tests with coverage
 ```
 
-Running this will call the test python file in [bin\test.py](bin\test.py).  Modify this file for additional testing and development.
-
+The project is linted and formatted with [ruff](https://docs.astral.sh/ruff/),
+type-checked with [mypy](https://mypy-lang.org/) (strict), and tested with
+pytest. CI runs all three across Python 3.11-3.13 on Linux, macOS and Windows.
 
 ## Running the tests
 
-Tests within this project should cover all available properties and methods.  As this project grows the tests will become more robust but for now we are testing that they exist and return outputs.
-
-## Built With
-
-* [carcass](https://github.com/MSAdministrator/carcass) - Python packaging template
+```bash
+make test
+# or
+uv run pytest
+```
 
 ## Contributing
 
@@ -150,7 +146,7 @@ Please read [CONTRIBUTING.md](CONTRIBUTING.md) for details on our code of conduc
 
 ## Versioning
 
-We use [SemVer](http://semver.org/) for versioning. 
+We use [SemVer](http://semver.org/) for versioning.
 
 ## Change Log
 

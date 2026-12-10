@@ -21,5 +21,3 @@ print(sc.products.elastic.document(count=1))
    :members:
    :undoc-members:
 ```
-
-

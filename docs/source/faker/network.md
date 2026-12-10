@@ -12,7 +12,7 @@ sc = SocFaker()
 
 print(sc.network.ipv4)
 print(sc.network.ipv6)
-print(sc.network.get_cidr_range('192.168.1.0/24'))
+print(sc.network.get_cidr_range("192.168.1.0/24"))
 print(sc.network.hostname)
 print(sc.network.netbios)
 print(sc.network.port)

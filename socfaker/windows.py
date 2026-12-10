@@ -1,9 +1,21 @@
-class Windows(object):
+"""Access to Windows event-log and Sysmon fake data."""
 
-    """The Windows class gives the user access to logs and other data related to Windows
-    """
-    def eventlog(self, count=1, computer_name=None, os_version='Windows', json=False):
-        """Generate fake event logs based on the provided inputs
+from __future__ import annotations
+
+from typing import Any
+
+
+class Windows:
+    """The Windows class gives the user access to logs and other data related to Windows."""
+
+    def eventlog(
+        self,
+        count: int = 1,
+        computer_name: str | None = None,
+        os_version: str = "Windows",
+        json: bool = False,
+    ) -> list[Any]:
+        """Generate fake event logs based on the provided inputs.
 
         Args:
             count (int, optional): The number of logs to generate. Defaults to 1.
@@ -15,10 +27,11 @@ class Windows(object):
             list: Returns a list of generated Windows Event Logs
         """
         from .windowseventlog import WindowsEventLog
+
         return WindowsEventLog(json=json).get(count=count, computer_name=computer_name, os_version=os_version)
 
-    def sysmon(self, count=1):
-        """Generate fake sysmon logs for Windows
+    def sysmon(self, count: int = 1) -> list[str]:
+        """Generate fake sysmon logs for Windows.
 
         Args:
             count (int, optional): The number of logs to generate. Defaults to 21.
@@ -27,4 +40,5 @@ class Windows(object):
             list: Returns a list of generated SysMon logs
         """
         from .sysmon import SysMon
+
         return SysMon().get(count=count)

@@ -5,6 +5,44 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- Modernized the project to match current tooling: `pyproject.toml` with the
+  hatchling build backend and [uv](https://docs.astral.sh/uv/) for dependency
+  management, replacing `setup.py` and `requirements*.txt`.
+- Python 3.11 or later is now required (was 3.7+).
+- Dependencies updated to current releases: pendulum 3, `beautifulsoup4`
+  (replacing the `bs4` shim), lxml 5, netaddr 1, plus `html5lib`; the stdlib
+  `ipaddress` backport was dropped.
+- Continuous integration runs ruff, mypy (strict) and pytest across Python
+  3.11-3.13 on Linux, macOS and Windows in a single workflow, replacing the
+  four per-OS workflows. Added pre-commit, a `Makefile` and `py.typed`.
+- The codebase is now linted and formatted with ruff and fully type-annotated.
+
+### Added
+
+- Characterization tests (`tests/test_characterization.py`) that lock the output
+  structure (keys and value types) of every public generator, deepening a suite
+  that previously only checked that generators returned something.
+- `Agent.ephemeral_id`, the correctly spelled property; the misspelled
+  `ephermeral_id` is kept as a deprecated alias.
+
+### Removed
+
+- Dead Python-2 code: `Process.__search_dict` (unused, used `dict.iteritems()`)
+  and the `BytesIO` import fallback in `pcap`.
+
+### Fixed
+
+- `repr()`, `str()` and `dict()` on a generator no longer recurse infinitely.
+  `BaseClass` reflection included bound methods, and `repr()` of a bound method
+  re-`repr()`s its instance, so any generator with a public method (e.g.
+  `network`) overflowed the stack. Reflection now skips callables, expands
+  nested generator objects into plain dicts (so `dict(obj)` is
+  JSON-serializable), and guards against cycles and excessive depth.
+
 ## [2.1.0] - 2020-08-29
 
     - Minor bug fixes

@@ -30,4 +30,3 @@ print(sc.email.email)
    :members:
    :undoc-members:
 ```
-

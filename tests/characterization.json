@@ -1,0 +1,190 @@
+{
+  "agent": {
+    "ephemeral_id": "str",
+    "ephermeral_id": "str",
+    "id": "str",
+    "name": "str",
+    "type": "str",
+    "version": "str"
+  },
+  "alert": {
+    "action": "str",
+    "direction": "str",
+    "location": "str",
+    "severity_label": "str",
+    "severity_level": "int",
+    "signature_name": "str",
+    "status": "str",
+    "summary": "str",
+    "type": "str"
+  },
+  "application": {
+    "account_status": "str",
+    "logon_timestamp": "str",
+    "name": "str",
+    "status": "str"
+  },
+  "computer": {
+    "architecture": "str",
+    "disk": "list",
+    "ipv4": "str",
+    "mac_address": "str",
+    "memory": "list",
+    "name": "str",
+    "os": "str",
+    "platform": "str"
+  },
+  "container": {
+    "id": "str",
+    "name": "str",
+    "runtime": "str",
+    "tags": "list"
+  },
+  "dns": {
+    "answers": "list",
+    "direction": "str",
+    "header_flags": "list",
+    "id": "str",
+    "name": "str",
+    "op_code": "str",
+    "question": "dict",
+    "record": "str",
+    "response_code": "str"
+  },
+  "email": {
+    "body": "str",
+    "date": "str",
+    "email": "str",
+    "from_address": "str",
+    "in_reply_to": "str",
+    "message_id": "str",
+    "received_from": "str",
+    "subject": "str",
+    "to_address": "str",
+    "x_headers": "str",
+    "x_mailer": "str"
+  },
+  "employee": {
+    "account_status": "str",
+    "department": "str",
+    "dob": "str",
+    "email": "str",
+    "first_name": "str",
+    "gender": "str",
+    "language": "str",
+    "last_name": "str",
+    "logon_timestamp": "str",
+    "name": "str",
+    "phone_number": "str",
+    "photo": "NoneType|str",
+    "ssn": "str",
+    "title": "str",
+    "user_id": "str",
+    "username": "str"
+  },
+  "file": {
+    "accessed_timestamp": "str",
+    "attributes": "list",
+    "build_version": "str",
+    "checksum": "str",
+    "directory": "str",
+    "drive_letter": "str",
+    "extension": "str",
+    "full_path": "str",
+    "gid": "int",
+    "hashes": "dict",
+    "install_scope": "str",
+    "md5": "str",
+    "mime_type": "str",
+    "name": "str",
+    "sha1": "str",
+    "sha256": "str",
+    "signature": "str",
+    "signature_status": "str",
+    "signed": "str",
+    "size": "list",
+    "timestamp": "str",
+    "type": "str",
+    "version": "str"
+  },
+  "http": {
+    "bytes": "int",
+    "method": "str",
+    "request": "dict",
+    "response": "dict",
+    "status_code": "int"
+  },
+  "location": {
+    "city": "str",
+    "continent": "str",
+    "country": "str",
+    "country_code": "str",
+    "latitude": "float",
+    "longitude": "float"
+  },
+  "network": {
+    "ipv4": "str",
+    "ipv6": "str",
+    "netbios": "str",
+    "port": "dict",
+    "private_ipv4": "str",
+    "protocol": "dict"
+  },
+  "operating_system": {
+    "family": "str",
+    "fullname": "str",
+    "name": "str",
+    "version": "float|str"
+  },
+  "organization": {
+    "division": "str",
+    "domain": "str",
+    "name": "str",
+    "title": "str"
+  },
+  "process": {
+    "args": "str",
+    "args_count": "int",
+    "command_line": "str",
+    "executable": "str",
+    "name": "NoneType",
+    "pid": "int",
+    "thread_id": "int"
+  },
+  "products.alienvault": "AlienVault",
+  "products.azure.vm.details": {
+    "location": "str",
+    "network_zone": "str",
+    "resource_group_id": "str",
+    "resource_group_name": "str",
+    "score": "int",
+    "vm_name": "str"
+  },
+  "products.azure.vm.metrics": {
+    "average": "str"
+  },
+  "products.elastic.document": {
+    "fields": "dict"
+  },
+  "products.qualysguard": {},
+  "products.servicenow": {},
+  "registry": {
+    "hive": "str",
+    "key": "str",
+    "path": "str",
+    "root": "str",
+    "type": "str",
+    "value": "str"
+  },
+  "vulnerability": {
+    "critical": "list",
+    "data": "list",
+    "high": "list",
+    "host": "dict",
+    "informational": "list",
+    "low": "list",
+    "medium": "list",
+    "scan": "dict"
+  },
+  "words": "Words"
+}

@@ -118,7 +118,7 @@ Please read [CONTRIBUTING.md](CONTRIBUTING.md) for details on our code of conduc
 
 ## Versioning
 
-We use [SemVer](http://semver.org/) for versioning. 
+We use [SemVer](http://semver.org/) for versioning.
 
 ## Change Log
 
@@ -149,7 +149,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE.md) f
 .. toctree::
    :maxdepth: 2
    :caption: Contents:
-   
+
    faker/agent
    faker/alert
    faker/application
@@ -179,4 +179,3 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE.md) f
    faker/vulnerability
    faker/words
 ```
-
