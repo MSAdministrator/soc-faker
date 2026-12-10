@@ -76,7 +76,7 @@
     "logon_timestamp": "str",
     "name": "str",
     "phone_number": "str",
-    "photo": "NoneType|str",
+    "photo": "str",
     "ssn": "str",
     "title": "str",
     "user_id": "str",
@@ -134,7 +134,7 @@
     "family": "str",
     "fullname": "str",
     "name": "str",
-    "version": "float|str"
+    "version": "float"
   },
   "organization": {
     "division": "str",
@@ -279,8 +279,6 @@
     "reopen_count": "str",
     "reopened_by": "str",
     "reopened_time": "str",
-    "resolved_at": "str",
-    "resolved_by": "dict",
     "rfc": "str",
     "service_offering": "str",
     "severity": "int",

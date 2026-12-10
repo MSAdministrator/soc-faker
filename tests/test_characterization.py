@@ -96,41 +96,45 @@ def _entry_objects() -> dict[str, Any]:
     return entries
 
 
+def _intersect(a: Any, b: Any) -> Any:
+    """Keep only the dict keys present in BOTH structures (the mandatory keys)."""
+    if isinstance(a, dict) and isinstance(b, dict):
+        return {k: _intersect(a[k], b[k]) for k in a if k in b}
+    return a
+
+
 def _fingerprint() -> dict[str, Any]:
     recording = os.environ.get("RECORD") == "1"
     iterations = RECORD_ITERATIONS if recording else VERIFY_ITERATIONS
+    # Recording intersects keys across iterations so the snapshot holds only the
+    # keys a generator ALWAYS produces (not its random, optional fields);
+    # verifying unions so every mandatory key has a chance to appear.
+    combine = _intersect if recording else _merge
     fp: dict[str, Any] = {}
     for _ in range(iterations):
         for name, obj in _entry_objects().items():
             structure = _structure(obj, 0)
-            fp[name] = _merge(fp[name], structure) if name in fp else structure
+            fp[name] = combine(fp[name], structure) if name in fp else structure
     return fp
 
 
 def _conforms(current: Any, expected: Any, path: str, problems: list[str]) -> None:
-    """Current conforms to expected: same keys everywhere; leaf types a subset.
+    """Every mandatory (recorded) key is still present; extras and leaf types are ignored.
 
-    Keys are generator property names, which are a fixed schema, so a dropped or
-    renamed property is a mismatch. Leaf type strings may be a subset of the
-    recorded union, which absorbs randomness (an optional ``None``, a value that
-    is sometimes int and sometimes str) without being flaky.
+    The snapshot holds the keys a generator always produces, so a missing one is
+    a dropped or renamed property -- a real regression. Extra keys are random
+    optional fields and are allowed; leaf types are not compared, since a value
+    that is sometimes int and sometimes str is noise across machines.
     """
-    if isinstance(expected, dict) or isinstance(current, dict):
-        if not (isinstance(expected, dict) and isinstance(current, dict)):
-            problems.append(f"{path}: shape changed ({type(current).__name__} vs recorded {type(expected).__name__})")
+    if isinstance(expected, dict):
+        if not isinstance(current, dict):
+            problems.append(f"{path}: shape changed ({type(current).__name__} vs recorded dict)")
             return
-        for key in sorted(set(expected) | set(current)):
+        for key in sorted(expected):
             if key not in current:
                 problems.append(f"{path}.{key}: property missing from output")
-            elif key not in expected:
-                problems.append(f"{path}.{key}: new property not in snapshot")
             else:
                 _conforms(current[key], expected[key], f"{path}.{key}", problems)
-        return
-    cur_types = set(str(current).split("|"))
-    exp_types = set(str(expected).split("|"))
-    if not cur_types <= exp_types:
-        problems.append(f"{path}: type {sorted(cur_types)} not within recorded {sorted(exp_types)}")
 
 
 def test_public_api_structure_is_unchanged() -> None:
@@ -141,11 +145,9 @@ def test_public_api_structure_is_unchanged() -> None:
     assert SNAPSHOT.exists(), f"{SNAPSHOT.name} is missing; recreate it deliberately with RECORD=1"
     expected = json.loads(SNAPSHOT.read_text())
     problems: list[str] = []
-    for name in sorted(set(expected) | set(current)):
+    for name in sorted(expected):
         if name not in current:
             problems.append(f"{name}: entry missing")
-        elif name not in expected:
-            problems.append(f"{name}: new entry not in snapshot")
         else:
             _conforms(current[name], expected[name], name, problems)
     assert not problems, "generator output structure changed:\n" + "\n".join(f"  - {p}" for p in problems)

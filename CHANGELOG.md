@@ -36,6 +36,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Flaky tests made deterministic: `OperatingSystem.name` no longer returns an
+  empty string, AlienVault USM latitude/longitude assertions accept a valid
+  `0.0`, and the characterization snapshot records only each generator's
+  mandatory keys so random optional fields do not cause spurious failures.
 - Windows: the Windows event-log generator split bundled file paths on `/`,
   which raised `IndexError` on backslash paths; it now uses `os.path.basename`.
 - `repr()`, `str()` and `dict()` on a generator no longer recurse infinitely.

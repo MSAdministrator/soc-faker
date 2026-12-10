@@ -51,11 +51,11 @@ def test_socfaker_products_alienvault_usm_destination_asset_id(socfaker_fixture)
 
 
 def test_socfaker_products_alienvault_usm_destination_longitude(socfaker_fixture):
-    assert socfaker_fixture.products.alienvault.USM.destination_longitude
+    assert socfaker_fixture.products.alienvault.USM.destination_longitude is not None
 
 
 def test_socfaker_products_alienvault_usm_destination_latitude(socfaker_fixture):
-    assert socfaker_fixture.products.alienvault.USM.destination_latitude
+    assert socfaker_fixture.products.alienvault.USM.destination_latitude is not None
 
 
 def test_socfaker_products_alienvault_usm_destination_city(socfaker_fixture):
@@ -95,11 +95,11 @@ def test_socfaker_products_alienvault_usm_source_asset_id(socfaker_fixture):
 
 
 def test_socfaker_products_alienvault_usm_source_longitude(socfaker_fixture):
-    assert socfaker_fixture.products.alienvault.USM.source_longitude
+    assert socfaker_fixture.products.alienvault.USM.source_longitude is not None
 
 
 def test_socfaker_products_alienvault_usm_source_latitude(socfaker_fixture):
-    assert socfaker_fixture.products.alienvault.USM.source_latitude
+    assert socfaker_fixture.products.alienvault.USM.source_latitude is not None
 
 
 def test_socfaker_products_alienvault_usm_source_city(socfaker_fixture):
