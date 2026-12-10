@@ -1,0 +1,10 @@
+# Normalize text to LF in the working tree so bundled data parses the same on
+# every platform (the Windows CI runner defaults to core.autocrlf=true, which
+# otherwise checks the data out as CRLF and breaks the markdown-table reader).
+* text=auto eol=lf
+
+# Email samples are RFC 822 and keep CRLF; preserve their exact bytes.
+*.eml -text
+
+# Windows batch files expect CRLF.
+*.bat text eol=crlf

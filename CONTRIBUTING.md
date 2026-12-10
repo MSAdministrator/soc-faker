@@ -1,12 +1,12 @@
 # Contributing
 
-Swimlane welcomes contributions to our projects. Please follow these instructions on how to submit your contribution!
+Contributions are welcome. To get set up:
 
-- Fork this repository
-- Add your changes to your fork
-- Add tests for your changes
-- Review your changes, running any linting and tests to be sure they pass
-- Create a pull request in this repository with your changes
-  - Be sure to outline what you are accomplishing with your changes and follow any template if applicable
+- Fork and clone the repository
+- `uv sync` to install the environment, then `uv run pre-commit install`
+- Make your changes and add tests for them
+- Run `make check` (lockfile, pre-commit/ruff, mypy) and `make test`
+- Open a pull request describing what you changed and why
 
-Please be patient with your request! We value your contribution and will try to find time to review your pull request when we can.
+Please keep the test suite green and the code type-annotated; CI runs ruff,
+mypy and pytest across Python 3.11-3.13 on Linux, macOS and Windows.

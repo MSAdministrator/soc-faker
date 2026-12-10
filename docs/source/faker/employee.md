@@ -35,4 +35,3 @@ print(sc.employee.department)
    :members:
    :undoc-members:
 ```
-

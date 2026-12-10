@@ -1,9 +1,17 @@
-class Elastic(object):
+"""Entry point for generating fake Elastic data."""
 
-    """The main entrypoint for all things Elastic
-    """
+from __future__ import annotations
 
-    def hits(self, count=10):
+from typing import TYPE_CHECKING, Any
+
+if TYPE_CHECKING:
+    from .elasticecs import ElasticECS
+
+
+class Elastic:
+    """The main entrypoint for all things Elastic."""
+
+    def hits(self, count: int = 10) -> dict[str, Any]:
         """Returns a provided count of generated / fake Elasticsearch query hits.  Default is 10.
 
         Args:
@@ -13,14 +21,16 @@ class Elastic(object):
             list: A list of Elasticsearch query hits
         """
         from .elastichits import ElasticHits
+
         return ElasticHits().get(count=count)
 
     @property
-    def document(self):
-        """A generated Elastic Common Schema documents that could be sent to Elasticsearch
+    def document(self) -> ElasticECS:
+        """A generated Elastic Common Schema documents that could be sent to Elasticsearch.
 
         Returns:
             ElasticECS: Returns the base class for Elastic Common Schema
         """
         from .elasticecs import ElasticECS
+
         return ElasticECS(windows_events=True)

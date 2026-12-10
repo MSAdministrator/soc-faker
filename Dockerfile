@@ -1,25 +1,13 @@
-FROM python:3.7-alpine
+FROM python:3.11-slim
 
-COPY requirements.txt /
-
-RUN apk add --no-cache --virtual .build-deps gcc musl-dev \
- && pip install cython \
- && apk del .build-deps
-
-RUN apk add --no-cache libressl-dev musl-dev libffi-dev libpng-dev freetype-dev build-base python-dev py-pip jpeg-dev zlib-dev libxml2-dev
-RUN apk add --update --no-cache g++ gcc libxslt-dev
-
-RUN pip install -r /requirements.txt
-
-ENV TZ="America/Chicago"
-
-COPY . /app
+# uv for dependency management (https://docs.astral.sh/uv/)
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
 
 WORKDIR /app
+COPY . /app
 
-RUN export PYTHONPATH=/app:$PYTHONPATH
-RUN python setup.py install
+# Install into a project virtual environment from the lockfile.
+RUN uv sync --frozen --no-dev
 
-
-
-CMD [ "python", "/app/bin/test.py" ]
+# Smoke-test script exercising the generators; edit bin/test.py for dev.
+CMD ["uv", "run", "--no-sync", "python", "bin/test.py"]

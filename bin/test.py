@@ -28,7 +28,7 @@ print(sc.application.name)
 print(sc.application.logon_timestamp)
 print(sc.application)
 
-# Cloud 
+# Cloud
 print(sc.cloud.id)
 print(sc.cloud.zone)
 print(sc.cloud.instance_id)
@@ -139,7 +139,7 @@ print(sc.logs)
 # Network
 print(sc.network.ipv4)
 print(sc.network.ipv6)
-print(sc.network.get_cidr_range('192.168.1.0/24'))
+print(sc.network.get_cidr_range("192.168.1.0/24"))
 print(sc.network.hostname)
 print(sc.network.netbios)
 print(sc.network.port)
@@ -163,7 +163,7 @@ print(sc.organization)
 # PCAP
 print(sc.pcap())
 
-# Process 
+# Process
 print(sc.process.args)
 print(sc.process.args_count)
 print(sc.process.command_line)
