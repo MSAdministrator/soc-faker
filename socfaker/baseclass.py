@@ -73,8 +73,10 @@ class BaseClass:
 
 def _serialize(value: Any, seen: set[int], depth: int, *, properties_only: bool) -> Any:
     """Recursively convert a value to plain data, guarding against cycles and depth."""
+    if depth > _MAX_DEPTH:
+        return "<max-depth>"
     if isinstance(value, BaseClass):
-        if id(value) in seen or depth > _MAX_DEPTH:
+        if id(value) in seen:
             return f"<{type(value).__name__}>"
         seen = seen | {id(value)}
         return {
@@ -82,7 +84,13 @@ def _serialize(value: Any, seen: set[int], depth: int, *, properties_only: bool)
             for name in value._public_names(properties_only=properties_only)
         }
     if isinstance(value, dict):
+        if id(value) in seen:
+            return "<cycle>"
+        seen = seen | {id(value)}
         return {k: _serialize(v, seen, depth + 1, properties_only=properties_only) for k, v in value.items()}
     if isinstance(value, (list, tuple)):
+        if id(value) in seen:
+            return "<cycle>"
+        seen = seen | {id(value)}
         return [_serialize(v, seen, depth + 1, properties_only=properties_only) for v in value]
     return value

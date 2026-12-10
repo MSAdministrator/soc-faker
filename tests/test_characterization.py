@@ -88,16 +88,16 @@ def _entry_objects() -> dict[str, Any]:
         "products.azure.vm.details": sf.products.azure.vm.details,
         "products.azure.vm.metrics": sf.products.azure.vm.metrics,
         "products.elastic.document": sf.products.elastic.document,
-        "products.servicenow": sf.products.servicenow,
-        "products.qualysguard": sf.products.qualysguard,
-        "products.alienvault": sf.products.alienvault,
+        "products.servicenow.search": sf.products.servicenow.search(),
+        "products.qualysguard.scan[0]": sf.products.qualysguard.scan()[0],
+        "products.alienvault.usm": sf.products.alienvault.USM,
         "vulnerability": sf.vulnerability(),
     }
     return entries
 
 
 def _fingerprint() -> dict[str, Any]:
-    recording = os.environ.get("RECORD") == "1" or not SNAPSHOT.exists()
+    recording = os.environ.get("RECORD") == "1"
     iterations = RECORD_ITERATIONS if recording else VERIFY_ITERATIONS
     fp: dict[str, Any] = {}
     for _ in range(iterations):
@@ -135,9 +135,10 @@ def _conforms(current: Any, expected: Any, path: str, problems: list[str]) -> No
 
 def test_public_api_structure_is_unchanged() -> None:
     current = _fingerprint()
-    if os.environ.get("RECORD") == "1" or not SNAPSHOT.exists():
+    if os.environ.get("RECORD") == "1":
         SNAPSHOT.write_text(json.dumps(current, indent=2, sort_keys=True) + "\n")
         pytest.skip("recorded characterization snapshot")
+    assert SNAPSHOT.exists(), f"{SNAPSHOT.name} is missing; recreate it deliberately with RECORD=1"
     expected = json.loads(SNAPSHOT.read_text())
     problems: list[str] = []
     for name in sorted(set(expected) | set(current)):

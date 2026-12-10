@@ -10,4 +10,4 @@ COPY . /app
 RUN uv sync --frozen --no-dev
 
 # Smoke-test script exercising the generators; edit bin/test.py for dev.
-CMD ["uv", "run", "python", "bin/test.py"]
+CMD ["uv", "run", "--no-sync", "python", "bin/test.py"]

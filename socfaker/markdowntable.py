@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import codecs
 import collections
 import re
 from typing import Any, cast
@@ -18,7 +17,9 @@ class MarkdownTable:
             file_path: Path to the Markdown file to read.
         """
         try:
-            with codecs.open(file_path, mode="r", encoding="utf-8") as input_file:
+            # Text mode with an explicit encoding: universal newlines fold
+            # CRLF to LF so the table regex matches on every platform.
+            with open(file_path, encoding="utf-8") as input_file:
                 self.input_file = input_file.read()
         except Exception as err:
             raise AssertionError("Unable to open the provided file path") from err
