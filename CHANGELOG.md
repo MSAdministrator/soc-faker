@@ -36,6 +36,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Windows: the Windows event-log generator split bundled file paths on `/`,
+  which raised `IndexError` on backslash paths; it now uses `os.path.basename`.
 - `repr()`, `str()` and `dict()` on a generator no longer recurse infinitely.
   `BaseClass` reflection included bound methods, and `repr()` of a bound method
   re-`repr()`s its instance, so any generator with a public method (e.g.
