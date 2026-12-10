@@ -44,7 +44,7 @@ class OperatingSystem(BaseClass):
             {"version": "3.0", "name": "Windows 3"},
             {"version": "3.1x", "name": "Windows 3.1"},
             {"version": "3.1", "name": "Codename Snowball"},
-            {"version": "3.11", "name": ""},
+            {"version": "3.11", "name": "Windows for Workgroups"},
             {"version": "95", "name": "Chicago"},
             {"version": "98", "name": "Memphis"},
             {"version": "4.9", "name": "Millennium Edition"},
